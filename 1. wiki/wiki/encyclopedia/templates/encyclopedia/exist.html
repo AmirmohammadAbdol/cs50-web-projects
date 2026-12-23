@@ -1,0 +1,11 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}
+    Page Exists
+{% endblock %}
+
+{% block body %}
+    <h1 class="html-content" style="font-size: 30px;">The page you are looking for already exist!</h1>
+    <h1 class="html-content" style="font-size: 20px;">Do you want to view that page? <a href="{% url 'entry' name %}">Click here</a></h1>
+
+{% endblock %}

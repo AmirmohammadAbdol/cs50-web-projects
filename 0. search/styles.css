@@ -1,0 +1,213 @@
+* {
+    font-family: Arial, sans-serif;
+}
+
+.navbar{
+    padding-top: 10px;
+    padding-right: 20px;
+    padding-left: 10px;
+}
+
+.navitemR{
+    float: right;
+    color: black;
+    text-decoration: none;
+    text-decoration-style: solid;
+    font-size: 13px;
+    margin: 10px;
+}
+.navitemL{
+    float: left;
+    color: black;
+    text-decoration: none;
+    text-decoration-style: solid;
+    font-size: 14px;
+    margin: 10px;
+}
+.navitemR:hover, .navitemL:hover{
+    text-decoration: underline;
+}
+
+.bottomnav{
+    overflow: hidden;
+    background-color:#e7e7e7;
+    position: fixed;
+    bottom: 0;
+    left:0;
+    width: 100%;
+    height: 50px;
+    font-size: 14px;
+}
+.bottomnav a{
+    float:right;
+    color: black;
+    padding: 15px;
+    text-decoration: none;
+    margin-right:20px
+}
+.bottomnav a:hover{
+    text-decoration: underline;
+}
+
+img{
+    width: 272px;
+}
+
+.google_pic{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 80px;
+}
+
+.form-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center;
+    width: 100%;
+}
+
+.search{
+    width: max-content;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+    padding: 14px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    border-radius: 24px;
+    background: #fff;
+    border: 1px solid #dfe1e5;
+    margin-top: 20px;
+    box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28);
+}
+.search-input{
+    font-size: 17px;
+    font-style: normal;
+    margin-left: 12px;
+    margin-right: 12px;
+    outline: none;
+    border:none;
+    background-color: transparent;
+    width: 500px;
+    height: 45px;
+}
+.search-icon:hover{
+    cursor: default;
+}
+.voice-icon{
+    width: 30px;
+}
+.search-button{
+    background-color: #f8f9fa;
+    border: 1px solid #f8f9fa;
+    border-radius: 4px;
+    color: #3c4043;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    margin: 11px 4px;
+    padding: 0 16px;
+    line-height: 27px;
+    height: 36px;
+    min-width: 54px;
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+}
+.search-button:hover {
+    border-color: #d5d8dc;
+    box-shadow: 0 1px 6px rgba(32, 33, 36, 0.28) ;
+}
+.submit-div{
+    margin-top: 10px;
+}
+.hAdvance{
+    color: #d93025;
+    display: flex;
+    font-size: 20px;
+    margin-left: 35px;
+    margin-top: 70px;
+    margin-bottom: 25px;
+}
+.line{
+    border-bottom: 1px solid #ebebeb;
+}
+.advance-search-bar{
+    display: flex;
+    margin-left: 35px;
+}
+.header{
+    display: flex;
+    margin-top: 45px;
+    color: #333333;
+    font-weight: inherit;
+    font-style: inherit;
+    font-size: 100%;
+    vertical-align: baseline;
+    text-decoration: none;
+}
+.table-search{
+    display: flex;
+    margin-left: 35px;
+    margin-top: 25px;
+    flex-direction: row;
+    cursor: default;
+    align-items: center;
+}
+.left-text{
+    width: 170px;
+    font-size: 13px;
+}
+.center-input{
+    width: 550px;
+    height: 25px;
+    text-align: left;
+    border-radius: 1px;
+    border: 1px solid #d9d9d9;
+    border-top: 1px solid #c0c0c0;
+    font-size: 13px;
+    height: 25px;
+    padding: 1px 8px;
+}
+.center-input[type=text]:focus {
+	outline: 1px solid rgb(66, 161, 245);
+	outline-offset: -2px;
+}
+.right-text{
+    margin-left: 15px;
+    font-size: 12px;
+}
+.right-text-eg{
+    font-family: monospace;
+    font-size: 11px;
+    white-space: pre;
+}
+.advance-btn{
+    box-shadow: none;
+    background-color: #4d90fe;
+    border: 1px solid #3079ed;
+    color: #fff;
+    user-select: none;
+    line-height: 100%;
+    height: 30px;
+    min-width: 120px;
+    margin: 10px 0;
+    border-radius: 2px;
+    cursor:pointer;
+    font-size: 11px;
+    font-weight: bold;
+    text-align: center;
+}
+.advance-btn:hover{
+    background-color: #3481fe;
+    border: 1px solid black;
+}
+.advance-btn-div{
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+    width: 772px;
+}

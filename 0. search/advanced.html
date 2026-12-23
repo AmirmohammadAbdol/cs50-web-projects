@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <title>Search</title>
+        <link rel="stylesheet" href="styles.css">
+        <meta name="viewport" content="width=device-width">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0&icon_names=search" />
+    </head>
+    <body>
+        <nav>
+            <div class="navbar">
+                <a class="navitemR" href="index.html">Google Search</a>
+            </div>
+        </nav>
+        <label class="hAdvance">Advanced Search</label>
+        <div class="line"></div>
+        <div class="advance-search-bar">
+            <span class="header">Find pages with...</span>
+            <div style="margin-top: 45px; margin-left: 610px; font-size: 13px; font-weight: bold; opacity:60%;"> To do this in the search box</div>
+        </div>
+        <form action="https://google.com/search">
+            <div class="table-search">
+                <div class="left-text">all these words:</div>
+                <div>
+                    <input type="text" name="as_q" class="center-input">
+                </div>
+                <div class="right-text">Type the important words:   
+                    <span class="right-text-eg">  tricolor rat terrier</span>
+                </div>
+            </div>
+            <div class="table-search">
+                <div class="left-text">this exact word or phrase:</div>
+                <div>
+                    <input type="text" name="as_epq" class="center-input">
+                </div>
+                <div class="right-text">Put exact words in quotes:
+                    <span class="right-text-eg">  "rat terrier"</span>
+                </div>
+            </div>
+            <div class="table-search">
+                <div class="left-text">any of these words:</div>
+                <div>
+                    <input type="text" name="as_oq" class="center-input">
+                </div>
+                <div class="right-text">Type OR between all the words you want:
+                    <span class="right-text-eg">  miniature OR standard</span>
+                </div>
+            </div>
+            <div class="table-search">
+                <div class="left-text">none of these words:</div>
+                <div>
+                    <input type="text" name="as_eq" class="center-input">
+                </div>
+                <div class="right-text">Put a minus sign just before words you don't want:   
+                    <span class="right-text-eg">  -rodent, -"Jack Russell"</span>
+                </div>
+            </div>
+            <div class="advance-btn-div">
+                <input type="submit" value="Advanced Search" class="advance-btn">
+            </div>
+        </form>
+        <div class="bottomnav">
+            <a href="https://policies.google.com">Privacy</a>
+            <a href="https://policies.google.com/terms">Terms</a>
+        </div>
+    </body>
+</html>

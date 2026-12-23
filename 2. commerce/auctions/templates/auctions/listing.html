@@ -1,0 +1,133 @@
+{% extends "auctions/layout.html" %}
+
+{% block body %}
+    
+    <div class="listing-box">
+        <img src="{{ listing.image }}" alt=" {{listing.image}} " class="listing-image">
+        <div class="listing-details">
+            <h1 style="text-decoration: solid;">{{ listing.title }}</h2>
+            <p style="margin-top: 10px;">{{ listing.description }}</p>
+            <h6 style="margin-top: 5px;">Owner: {{ listing.owner }}<h6>
+            <h6 style="margin-bottom: 15px;">Category: {{ listing.category }}</h6>
+
+            {% if user.is_authenticated and listing.isActive %}
+                <div class="d-flex justify-content-between align-items-center">
+                    {% if is_in_watchlist %}
+                        <form action="{%url 'remove_watchlist' slug=listing.slug %}" method="POST">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-danger">Remove from Watchlist</button> 
+                        </form>
+                    {% else %}
+                        <form action="{%url 'add_watchlist' slug=listing.slug %}" method="POST">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-success">Add to Watchlist</button> 
+                        </form>
+                    {% endif %}
+                    {% if is_owner %}
+                        <button type="button" class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#deleteModal">
+                            Close Auction
+                        </button>
+                    {% endif %}
+                </div>
+            {% endif %}
+            {% if is_owner %}
+                {% if message == 'Auction Was Closed Successfully' %}   
+                    <div class="alert alert-success" role="alert" style="margin-left: 0px;">
+                        {{message}}
+                    </div>
+                {% endif %}
+            {% endif %}
+
+            {% if message == 'Congratulations! You Won the Auction.' %}   
+                <div class="alert alert-success" role="alert" style="margin-left: 0px; width: 36ch;">
+                    {{message}}
+                </div>
+            {% endif %}
+
+            <hr>
+            <div class="d-flex align-items-center gap-0">
+                <h5 style="margin-top: 10px;">Leading Bid: ${{ listing.price.bid_price }}</h5>
+                {% if listing.isActive %}
+                    <div class="alert alert-info mb-0 py-2 px-3" style="white-space: nowrap; margin-left: 30px; width: 37ch;" role="alert">
+                        Auction Currently Active! Place your Bid.
+                    </div>
+                {% else %}
+                    <div class="alert alert-dark mb-0 py-2 px-3" style="white-space: nowrap; margin-left: 30px; width: 30ch;" role="alert">
+                        Auction Currently Closed!
+                    </div>                
+                {% endif %}
+            </div>
+            {% if user.is_authenticated %}
+                <p>Your Last Bid was:
+                    {% if user_last_bid %}
+                        ${{ user_last_bid }}
+                    {% else %}
+                        N/A
+                    {% endif %}
+                </p>
+            
+                <form action="{% url 'addBid' slug=listing.slug %}" method="POST">
+                    {% csrf_token %}
+                    <div class="d-flex align-items-center gap-2">
+                        
+                        {% if listing.isActive %}
+                        <label class="form-label mb-0">New Bid:</label>
+                            <input type="number" name="newBid" placeholder="Enter your Bid" class="form-control w-auto">    
+                            <button class="btn btn-primary" style="margin-top: 0px;">Submit</button>
+                        {% endif %}
+                    </div>
+                    {% if bidMessage %}
+                        <div class="alert {% if bidMessage == 'Bid Successful!' %}alert-success{% else %}alert-danger{% endif %}">
+                            {{ bidMessage }}
+                        </div>
+                    {% endif %}
+                </form>
+            {% endif %}
+        </div>
+    </div>
+    
+    <div class="comments-section">
+        <h2 class="comments-title">Comments</h2>
+        <hr class="divider" />
+        {% if user.is_authenticated %}
+            <form action="{% url 'addComment' slug=listing.slug %}" method="POST">
+                {% csrf_token %}
+                    <textarea class="form-control comment-box" name="newComment" placeholder="Enter your comment here" rows="3"></textarea>
+                    <button class="btn btn-secondary">Send</button>
+            </form>
+        {% endif %}
+        {% if allComments %}
+            {% for comment in allComments %}
+                <div class="comment-text-box">
+                    <i class="bi bi-person-fill profile-icon"></i>
+                    <div class="comment-text-body">
+                        <div class="name"><strong>{{ comment.author }}</strong></div>
+                        <div class="comment-text-content">{{ comment.message }}</div>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+    </div>
+
+
+    <div class="modal fade" id="deleteModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header bg-danger text-white">
+                    <h5 class="modal-title" id="deleteModalLabel">Confirm Closing</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <p class="mb-0">Are you sure you want to close this auction? This action cannot be undone.</p>
+                </div>
+                <form method="POST" action="{% url 'close_auction' slug=listing.slug %}">
+                    {% csrf_token %}
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No</button>
+                        <button type="submit" class="btn btn-danger" id="confirmDelete">Yes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

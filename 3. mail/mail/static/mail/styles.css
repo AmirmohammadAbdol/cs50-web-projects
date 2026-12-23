@@ -1,0 +1,138 @@
+textarea {
+    min-height: 400px;
+}
+.center-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 85vh; 
+}
+.wrapper {
+    max-width: 500px;
+    width: 100%;
+    background: #fff;
+    border-radius: 5px;
+    box-shadow: 0px 4px 10px 1px rgba(0, 0, 0, 0.1);
+  }
+.wrapper .title {
+    height: 80px;
+    background: rgb(13, 110, 253);
+    border-radius: 5px 5px 0 0;
+    color: #fff;
+    font-size: 30px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+.wrapper form {
+    padding: 25px 35px;
+  }
+.wrapper form .row {
+    height: 60px;
+    margin-top: 15px;
+    position: relative;
+  }
+.wrapper form .row input {
+    height: 100%;
+    width: 100%;
+    outline: none;
+    padding-left: 70px;
+    border-radius: 5px;
+    border: 1px solid lightgrey;
+    font-size: 18px;
+    transition: all 0.3s ease;
+  }
+form .row input:focus {
+    border-color: rgb(13, 110, 253);
+  }
+form .row input::placeholder {
+    color: #999;
+  }
+.wrapper form .row i {
+    position: absolute;
+    width: 55px;
+    height: 100%;
+    color: #fff;
+    font-size: 22px;
+    background: rgb(13, 110, 253);
+    border: 1px solid rgb(13, 110, 253);
+    border-radius: 5px 0 0 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+.wrapper form .pass {
+    margin-top: 12px;
+  }
+.wrapper form .pass a {
+    color: rgb(13, 110, 253);
+    font-size: 17px;
+    text-decoration: none;
+  }
+.wrapper form .pass a:hover {
+    text-decoration: underline;
+  }
+.wrapper form .button input {
+    color: #fff;
+    font-size: 20px;
+    font-weight: 500;
+    padding-left: 0px;
+    background: rgb(13, 110, 253);
+    border: 1px solid rgb(13, 110, 253);
+    cursor: pointer;
+  }
+form .button input:hover {
+    background: rgb(0, 92, 230);
+  }
+.wrapper form .signup-link {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 17px;
+  }
+.wrapper form .signup-link a {
+    color: rgb(13, 110, 253);
+    text-decoration: none;
+  }
+form .signup-link a:hover {
+    text-decoration: underline;
+  }
+
+.error-message{
+    display: flex;
+    justify-content: center;
+    color: red;
+    padding-top: 15px;
+    padding-bottom: 10px;
+}
+
+.main-heading {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between; 
+    margin-bottom: 10px;
+}
+.main-heading h2 {
+    margin: 0;
+}
+
+.nav-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.btn:focus {
+    outline: none !important;
+    box-shadow: none !important;
+}
+.form-control{
+    margin-bottom: 10px;
+}
+#compose-body{
+    height: 200px;
+}
+.email-item:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}

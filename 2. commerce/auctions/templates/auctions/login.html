@@ -1,0 +1,32 @@
+{% extends "auctions/layout.html" %}
+
+{% block title %} Login {% endblock %}
+
+
+{% block body %}
+    <div class="center-container">
+        <div class="wrapper">
+            <div class="title"><span>Login</span></div>
+            <form action="{% url 'login' %}" method="POST">
+                {% csrf_token %}
+                <div class="row">
+                    <i class="fas fa-user"></i>
+                    <input type="text"  name="username" placeholder="Username" required />
+                </div>
+                <div class="row">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" name="password" placeholder="Password" required />
+                </div>
+                {% if message %}
+                    <div class="error-message">{{ message }}</div>
+                {% endif %}
+                <div class="row button">
+                    <input type="submit" value="Login" />
+                </div>
+                <div class="signup-link">Don't have an account? <a href="{% url 'register' %}">Register here</a>
+            </form>
+        </div>
+    </div>
+
+
+{% endblock %}
